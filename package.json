@@ -1,0 +1,50 @@
+{
+  "name": "mcp-apps-sandbox-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "How many risky browser actions does the MCP Apps host sandbox block, and what does it cost in render time?",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:host": "cd host && cross-env NODE_ENV=production INPUT=index.html vite build && cross-env NODE_ENV=production INPUT=sandbox.html vite build",
+    "build:probe": "cd probe && cross-env INPUT=probe.html vite build",
+    "build": "npm run build:host && npm run build:probe",
+    "setup": "npm run build && playwright install chromium",
+    "start:host": "tsx host/serve.ts",
+    "start:server": "tsx server/probe-server.ts",
+    "start:attacker": "node attacker/server.js",
+    "dev": "concurrently -n host,server,attacker \"npm:start:host\" \"npm:start:server\" \"npm:start:attacker\"",
+    "measure": "npm run build && tsx bench/measure.ts",
+    "summarize": "tsx bench/summarize.ts",
+    "typecheck": "tsc --noEmit -p host && tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.3.1",
+    "@modelcontextprotocol/express": "2.0.0",
+    "@modelcontextprotocol/ext-apps": "2.2.0",
+    "@modelcontextprotocol/node": "2.0.0",
+    "@modelcontextprotocol/server": "2.3.1",
+    "cors": "2.8.5",
+    "express": "5.1.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "zod": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/node": "22.10.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "concurrently": "10.1.0",
+    "cross-env": "10.1.0",
+    "playwright": "1.66.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}

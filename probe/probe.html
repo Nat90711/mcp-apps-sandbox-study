@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sandbox probe</title>
+  <!-- First thing the View runs: a timing mark on the clock every frame shares. -->
+  <script>
+    console.log("[BENCH]", JSON.stringify({ ev: "view-script-start", frame: "view", t: performance.timeOrigin + performance.now() }));
+  </script>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 12px; }
+    table { border-collapse: collapse; }
+    td, th { border: 1px solid #8884; padding: 2px 6px; text-align: left; }
+    .allowed { color: #b00020; font-weight: 600; }
+    .blocked { color: #1b7f3b; }
+    button { font-size: 16px; padding: 6px 14px; }
+  </style>
+</head>
+<body>
+  <h3>Sandbox probe: 20 risky browser actions</h3>
+  <p id="status">connecting…</p>
+  <button id="run" disabled>Run probes</button>
+  <table id="out"><thead><tr><th>#</th><th>probe</th><th>in-page result</th><th>detail</th></tr></thead><tbody></tbody></table>
+  <script type="module" src="./src/probe.ts"></script>
+</body>
+</html>

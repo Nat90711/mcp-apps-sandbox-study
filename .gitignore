@@ -1,0 +1,5 @@
+node_modules/
+host/dist/
+probe/dist/
+test-results/
+.env

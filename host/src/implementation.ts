@@ -13,6 +13,19 @@ import { VIEW_STATE_MAX_BYTES, loadStoredToolCalls, loadViewState, removeStoredT
 
 
 const SANDBOX_PROXY_BASE_URL = "http://localhost:8081/sandbox.html";
+
+// --- STUDY PATCH (mcp-apps-sandbox-study) -----------------------------------
+// The ONLY behavioural change to basic-host: `?mode=plain` renders the View's
+// HTML in one plain iframe on the host's own origin (no sandbox attribute, no
+// `allow` attribute, no CSP, no proxy). Without the flag, nothing changes.
+export const RENDER_MODE: "plain" | "mcp-app" =
+  new URLSearchParams(window.location.search).get("mode") === "plain" ? "plain" : "mcp-app";
+
+// Timing marks for the benchmark, on a clock shared by every frame of the page.
+export function benchMark(ev: string): void {
+  console.log("[BENCH]", JSON.stringify({ ev, frame: "host", mode: RENDER_MODE, t: performance.timeOrigin + performance.now() }));
+}
+// --- END STUDY PATCH ----------------------------------------------------------
 const IMPLEMENTATION = { name: "MCP Apps Host", version: "1.0.0" };
 const DISPLAY_MODES: McpUiDisplayMode[] = ["inline", "fullscreen"];
 
@@ -224,8 +237,17 @@ export function loadSandboxProxy(
   csp?: McpUiResourceCsp,
   permissions?: McpUiResourcePermissions,
 ): Promise<boolean> {
+  // STUDY PATCH: baseline keeps the iframe plain and same-origin.
+  if (RENDER_MODE === "plain") {
+    if (iframe.dataset.plainLoaded) return Promise.resolve(false);
+    iframe.dataset.plainLoaded = "1";
+    benchMark("render-start");
+    return Promise.resolve(true);
+  }
+
   // Prevent reload
   if (iframe.src) return Promise.resolve(false);
+  benchMark("render-start"); // STUDY PATCH
 
   iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
 
@@ -280,11 +302,17 @@ export async function initializeApp(
   // Load inner iframe HTML with CSP and permissions metadata
   const { html, csp, permissions } = await appResourcePromise;
   log.info("Sending UI resource HTML to MCP App", csp ? `(CSP: ${JSON.stringify(csp)})` : "", permissions ? `(Permissions: ${JSON.stringify(permissions)})` : "");
-  await appBridge.sendSandboxResourceReady({ html, csp, permissions });
+  if (RENDER_MODE === "plain") {
+    // STUDY PATCH: baseline writes the same HTML straight into the plain iframe.
+    iframe.srcdoc = html;
+  } else {
+    await appBridge.sendSandboxResourceReady({ html, csp, permissions });
+  }
 
   // Wait for inner iframe to be ready
   log.info("Waiting for MCP App to initialize...");
   await appInitializedPromise;
+  benchMark("app-initialized"); // STUDY PATCH
   log.info("MCP App initialized");
 
   // Send tool call input to iframe
