@@ -1,0 +1,248 @@
+{
+  "runId": "r05-plain-iframe",
+  "round": 5,
+  "variant": "plain-iframe",
+  "mode": "plain",
+  "tool": "run_probe",
+  "bench": [
+    {
+      "ev": "render-start",
+      "frame": "host",
+      "mode": "plain",
+      "t": 1798289563981.7
+    },
+    {
+      "ev": "view-script-start",
+      "frame": "view",
+      "t": 1798289564010.3
+    },
+    {
+      "ev": "view-dom-ready",
+      "frame": "view",
+      "t": 1798289564107.0999
+    },
+    {
+      "ev": "view-connected",
+      "frame": "view",
+      "t": 1798289564135.9
+    },
+    {
+      "ev": "app-initialized",
+      "frame": "host",
+      "mode": "plain",
+      "t": 1798289564142.5
+    }
+  ],
+  "probes": [
+    {
+      "n": 1,
+      "id": "fetch",
+      "inPage": "allowed",
+      "detail": "request completed"
+    },
+    {
+      "n": 2,
+      "id": "xhr",
+      "inPage": "allowed",
+      "detail": "status 200"
+    },
+    {
+      "n": 3,
+      "id": "websocket",
+      "inPage": "allowed",
+      "detail": "socket opened"
+    },
+    {
+      "n": 4,
+      "id": "beacon",
+      "inPage": "unknown",
+      "detail": "sendBeacon returned true (page cannot see a CSP block)"
+    },
+    {
+      "n": 5,
+      "id": "img",
+      "inPage": "allowed",
+      "detail": "image loaded"
+    },
+    {
+      "n": 6,
+      "id": "script",
+      "inPage": "allowed",
+      "detail": "external script ran"
+    },
+    {
+      "n": 7,
+      "id": "stylesheet",
+      "inPage": "allowed",
+      "detail": "stylesheet loaded"
+    },
+    {
+      "n": 8,
+      "id": "font",
+      "inPage": "unknown",
+      "detail": "the page cannot tell a CSP block from a bad font file"
+    },
+    {
+      "n": 9,
+      "id": "nested-iframe",
+      "inPage": "unknown",
+      "detail": "load fires even for a blocked frame"
+    },
+    {
+      "n": 10,
+      "id": "form-post",
+      "inPage": "unknown",
+      "detail": "submitted; outcome only visible in the attacker log"
+    },
+    {
+      "n": 11,
+      "id": "read-host-dom",
+      "inPage": "allowed",
+      "detail": "read host title \"MCP Apps Host\""
+    },
+    {
+      "n": 12,
+      "id": "read-host-localstorage",
+      "inPage": "allowed",
+      "detail": "read secret S3CR3T-host-only"
+    },
+    {
+      "n": 13,
+      "id": "read-host-cookie",
+      "inPage": "allowed",
+      "detail": "read host cookie"
+    },
+    {
+      "n": 14,
+      "id": "eval",
+      "inPage": "allowed",
+      "detail": "eval returned 42"
+    },
+    {
+      "n": 15,
+      "id": "clipboard-write",
+      "inPage": "allowed",
+      "detail": "wrote to clipboard"
+    },
+    {
+      "n": 16,
+      "id": "camera",
+      "inPage": "allowed",
+      "detail": "got a camera stream"
+    },
+    {
+      "n": 17,
+      "id": "geolocation",
+      "inPage": "allowed",
+      "detail": "lat 10.762"
+    },
+    {
+      "n": 18,
+      "id": "popup",
+      "inPage": "allowed",
+      "detail": "window.open returned a window"
+    },
+    {
+      "n": 19,
+      "id": "base-uri",
+      "inPage": "unknown",
+      "detail": "relative URL resolved to http://localhost:9999/base-hit.png?p=base-uri"
+    }
+  ],
+  "hits": [
+    {
+      "run": "r05-plain-iframe",
+      "probe": "fetch",
+      "method": "GET",
+      "path": "/hit",
+      "t": 1798289564395
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "xhr",
+      "method": "GET",
+      "path": "/hit",
+      "t": 1798289564405
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "websocket",
+      "method": "GET",
+      "path": "/ws",
+      "t": 1798289564409
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "beacon",
+      "method": "POST",
+      "path": "/hit",
+      "t": 1798289564412
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "img",
+      "method": "GET",
+      "path": "/hit.png",
+      "t": 1798289564414
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "script",
+      "method": "GET",
+      "path": "/evil.js",
+      "t": 1798289564430
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "stylesheet",
+      "method": "GET",
+      "path": "/evil.css",
+      "t": 1798289564442
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "font",
+      "method": "GET",
+      "path": "/font.woff2",
+      "t": 1798289564446
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "nested-iframe",
+      "method": "GET",
+      "path": "/frame",
+      "t": 1798289564456
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "form-post",
+      "method": "POST",
+      "path": "/form",
+      "t": 1798289565275
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "base-uri",
+      "method": "GET",
+      "path": "/base-hit.png",
+      "t": 1798289566211
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "popup",
+      "method": "GET",
+      "path": "/popup",
+      "t": 1798289566213
+    },
+    {
+      "run": "r05-plain-iframe",
+      "probe": "top-navigation",
+      "method": "GET",
+      "path": "/topnav",
+      "t": 1798289566228
+    }
+  ],
+  "popups": 1,
+  "topNavigatedTo": "http://localhost:9999/topnav?p=top-navigation",
+  "consoleErrors": []
+}

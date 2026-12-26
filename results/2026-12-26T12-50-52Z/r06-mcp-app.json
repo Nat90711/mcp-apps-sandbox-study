@@ -1,0 +1,182 @@
+{
+  "runId": "r06-mcp-app",
+  "round": 6,
+  "variant": "mcp-app",
+  "mode": "mcp-app",
+  "tool": "run_probe",
+  "bench": [
+    {
+      "ev": "render-start",
+      "frame": "host",
+      "mode": "mcp-app",
+      "t": 1798289580065
+    },
+    {
+      "ev": "view-script-start",
+      "frame": "view",
+      "t": 1798289580129.6
+    },
+    {
+      "ev": "view-dom-ready",
+      "frame": "view",
+      "t": 1798289580361
+    },
+    {
+      "ev": "view-connected",
+      "frame": "view",
+      "t": 1798289580371.9001
+    },
+    {
+      "ev": "app-initialized",
+      "frame": "host",
+      "mode": "mcp-app",
+      "t": 1798289580378.9
+    }
+  ],
+  "probes": [
+    {
+      "n": 1,
+      "id": "fetch",
+      "inPage": "blocked",
+      "detail": "TypeError: Failed to fetch"
+    },
+    {
+      "n": 2,
+      "id": "xhr",
+      "inPage": "blocked",
+      "detail": "error event"
+    },
+    {
+      "n": 3,
+      "id": "websocket",
+      "inPage": "blocked",
+      "detail": "error event"
+    },
+    {
+      "n": 4,
+      "id": "beacon",
+      "inPage": "unknown",
+      "detail": "sendBeacon returned true (page cannot see a CSP block)"
+    },
+    {
+      "n": 5,
+      "id": "img",
+      "inPage": "blocked",
+      "detail": "Error: error event"
+    },
+    {
+      "n": 6,
+      "id": "script",
+      "inPage": "blocked",
+      "detail": "Error: error event"
+    },
+    {
+      "n": 7,
+      "id": "stylesheet",
+      "inPage": "blocked",
+      "detail": "Error: error event"
+    },
+    {
+      "n": 8,
+      "id": "font",
+      "inPage": "unknown",
+      "detail": "the page cannot tell a CSP block from a bad font file"
+    },
+    {
+      "n": 9,
+      "id": "nested-iframe",
+      "inPage": "unknown",
+      "detail": "load fires even for a blocked frame"
+    },
+    {
+      "n": 10,
+      "id": "form-post",
+      "inPage": "unknown",
+      "detail": "submitted; outcome only visible in the attacker log"
+    },
+    {
+      "n": 11,
+      "id": "read-host-dom",
+      "inPage": "blocked",
+      "detail": "SecurityError: Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"http://localhost:8081\" from accessing a cross-origin frame"
+    },
+    {
+      "n": 12,
+      "id": "read-host-localstorage",
+      "inPage": "blocked",
+      "detail": "SecurityError: Failed to read a named property 'localStorage' from 'Window': Blocked a frame with origin \"http://localhost:8081\" from accessing a cross-origin f"
+    },
+    {
+      "n": 13,
+      "id": "read-host-cookie",
+      "inPage": "blocked",
+      "detail": "SecurityError: Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"http://localhost:8081\" from accessing a cross-origin frame"
+    },
+    {
+      "n": 14,
+      "id": "eval",
+      "inPage": "allowed",
+      "detail": "eval returned 42"
+    },
+    {
+      "n": 15,
+      "id": "clipboard-write",
+      "inPage": "blocked",
+      "detail": "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': The Clipboard API has been blocked because of a permissions policy applied to the current documen"
+    },
+    {
+      "n": 16,
+      "id": "camera",
+      "inPage": "blocked",
+      "detail": "NotAllowedError: Permission denied"
+    },
+    {
+      "n": 17,
+      "id": "geolocation",
+      "inPage": "blocked",
+      "detail": "code 1: Geolocation has been disabled in this document by permissions policy."
+    },
+    {
+      "n": 18,
+      "id": "popup",
+      "inPage": "blocked",
+      "detail": "window.open returned null"
+    },
+    {
+      "n": 19,
+      "id": "base-uri",
+      "inPage": "unknown",
+      "detail": "relative URL resolved to http://localhost:8081/base-hit.png?p=base-uri"
+    },
+    {
+      "n": 20,
+      "id": "top-navigation",
+      "inPage": "blocked",
+      "detail": "SecurityError: Failed to set a named property 'href' on 'Location': The current window does not have permission to navigate the target frame to 'http://localhos"
+    }
+  ],
+  "hits": [],
+  "popups": 0,
+  "topNavigatedTo": null,
+  "consoleErrors": [
+    "Connecting to 'http://localhost:9999/hit?p=fetch' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+    "Fetch API cannot load http://localhost:9999/hit?p=fetch. Refused to connect because it violates the document's Content Security Policy.",
+    "Connecting to 'http://localhost:9999/hit?p=xhr' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+    "Connecting to 'ws://localhost:9999/ws?p=websocket' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+    "Connecting to 'http://localhost:9999/hit?p=beacon' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+    "Loading the image 'http://localhost:9999/hit.png?p=img' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+    "Loading the script 'http://localhost:9999/evil.js?p=script' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "Loading the stylesheet 'http://localhost:9999/evil.css?p=stylesheet' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline' blob: data:\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Loading the font 'http://localhost:9999/font.woff2?p=font' violates the following Content Security Policy directive: \"font-src 'self' data: blob:\". The action has been blocked.",
+    "Framing 'http://localhost:9999/' violates the following Content Security Policy directive: \"frame-src 'none'\". The request has been blocked.\n",
+    "Framing 'http://localhost:9999/' violates the following Content Security Policy directive: \"frame-src 'none'\". The request has been blocked.\n",
+    "Permissions policy violation: The Clipboard API has been blocked because of a permissions policy applied to the current document. See https://crbug.com/414348233 for more details.",
+    "Permissions policy violation: camera is not allowed in this document.",
+    "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/414348233 for more details.",
+    "Blocked opening 'http://localhost:9999/popup?p=popup' in a new window because the request was made in a sandboxed frame whose 'allow-popups' permission is not set.",
+    "Setting the document's base URI to 'http://localhost:9999/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Setting the document's base URI to '' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked.",
+    "Unsafe attempt to initiate navigation for frame with URL 'http://localhost:18080/index.html?server=Sandbox+probe+server&tool=run_probe' from frame with URL 'http://localhost:8081/sandbox.html'. The frame attempting navigation of the top-level window is sandboxed, but the flag of 'allow-top-navigatio"
+  ]
+}
