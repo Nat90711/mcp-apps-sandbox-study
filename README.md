@@ -6,10 +6,10 @@ Nhóm: 23120353 · 23120394 · 23120396. Báo cáo: [REPORT.md](REPORT.md) · Vi
 
 ## Từ bản clone mới đến con số
 
-Cần: **Node.js ≥ 20** (nhóm dùng v22.21.1), npm, Internet cho lần cài đầu. Đã thử trên Windows 11; các script đều bằng Node nên không cần bash.
+Cần: **Node.js ≥ 20** (lần đo chính thức dùng v24.11.0 trên Windows 11; đã kiểm tra chéo trên Linux x64 với v24.20.0), npm, Internet cho lần cài đầu. Các script đều bằng Node nên không cần bash.
 
 ```bash
-git clone <repo-url> mcp-apps-sandbox-study
+git clone https://github.com/Nat90711/mcp-apps-sandbox-study.git mcp-apps-sandbox-study
 cd mcp-apps-sandbox-study
 npm ci                              # cài đúng version trong package-lock.json
 npx playwright install chromium     # tải Chromium mà Playwright dùng
