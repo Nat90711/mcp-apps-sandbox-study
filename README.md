@@ -6,13 +6,13 @@ Nhóm: 23120353 · 23120394 · 23120396. Báo cáo: [REPORT.md](REPORT.md) · Vi
 
 ## Từ bản clone mới đến con số
 
-Cần: **Node.js ≥ 20** (lần đo chính thức dùng v24.11.0 trên Windows 11; đã kiểm tra chéo trên Linux x64 với v24.20.0), npm, Internet cho lần cài đầu. Các script đều bằng Node nên không cần bash.
+Cần: **Node.js ≥ 20** (lần đo chính thức dùng v24.11.0 trên Windows 11; đã kiểm tra chéo trong container Debian 12 với v24.11.0, log ở `results/2026-12-27T10-05-40Z/`), npm, Internet cho lần cài đầu. Các script đều bằng Node nên không cần bash.
 
 ```bash
 git clone https://github.com/Nat90711/mcp-apps-sandbox-study.git mcp-apps-sandbox-study
 cd mcp-apps-sandbox-study
 npm ci                              # cài đúng version trong package-lock.json
-npx playwright install chromium     # tải Chromium mà Playwright dùng
+npx playwright install chromium     # tải Chromium mà Playwright dùng (Linux mới cài: thêm --with-deps)
 npm run measure                     # build + chạy 10 vòng × 3 biến thể, in bảng kết quả
 ```
 
@@ -22,7 +22,7 @@ npm run measure                     # build + chạy 10 vòng × 3 biến thể,
 3. chạy `ROUNDS` vòng (mặc định 10); mỗi vòng chạy cả 3 biến thể, thứ tự xoay vòng, **mỗi lần một Chromium mới** (cache lạnh, storage trống);
 4. ghi raw output vào `results/<thời-điểm>/` và in bảng tóm tắt (median, min–max).
 
-Mất khoảng 3–5 phút. Tuỳ chọn: `ROUNDS=5 npm run measure`, `HEADED=1` để xem trình duyệt chạy, `HOST_PORT=28080` nếu cổng 18080 bận. Cổng 8081, 3001, 9999 cố định (8081 được hard-code trong basic-host).
+Mất khoảng 3–5 phút. Tuỳ chọn: `ROUNDS=5 npm run measure` (PowerShell: `$env:ROUNDS=5; npm run measure`), `HEADED=1` để xem trình duyệt chạy, `HOST_PORT=28080` nếu cổng 18080 bận. Cổng 8081, 3001, 9999 cố định (8081 được hard-code trong basic-host).
 
 Tính lại số từ log có sẵn, không cần chạy lại: `npm run summarize results/<thư-mục>`.
 

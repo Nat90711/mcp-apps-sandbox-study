@@ -2,7 +2,7 @@ Repo: https://github.com/Nat90711/mcp-apps-sandbox-study · Nhóm 23120353 · 23
 
 # MCP App so với iframe thường: sandbox chặn được bao nhiêu, và tốn bao nhiêu ms?
 
-> Mọi số đo trong báo cáo lấy từ một lần chạy `npm run measure`: [`results/2026-12-26T12-50-52Z/`](results/2026-12-26T12-50-52Z/summary.md).
+> Mọi số đo chính lấy từ một lần chạy `npm run measure`: [`results/2026-12-26T12-50-52Z/`](results/2026-12-26T12-50-52Z/summary.md). Lần kiểm tra chéo trên Linux: [`results/2026-12-27T10-05-40Z/`](results/2026-12-27T10-05-40Z/summary.md).
 
 ## 1. Câu hỏi
 *Rendering a tool result as an MCP App instead of a plain iframe: how many of 20 risky browser actions does the host sandbox block, and how many ms does it add to first render?*
@@ -50,6 +50,7 @@ Từng hành vi (số thứ tự theo `summary.md`). Mỗi ô cho kết quả gi
 - **Hành vi duy nhất lọt qua MCP App là `eval`**, vì CSP của basic-host cho phép `'unsafe-eval'` (`host/serve.ts`).
 - **Cách tính "lọt":** 13 hành vi có gửi request chỉ tính là lọt khi request tới được attacker server (`hits` trong từng file run, [`server-attacker.log`](results/2026-12-26T12-50-52Z/server-attacker.log)). 7 hành vi còn lại (11–17) lấy kết quả trong trang.
 - **Độ dao động:** ở mốc script đầu tiên, khoảng đo của baseline và MCP App không chồng nhau (cao nhất 28,6 so với thấp nhất 59,9 ms). Ở mốc View sẵn sàng, hai khoảng chồng nhau một chút (160,8 so với 157,2 ms). Giá trị lớn nhất của cả ba biến thể đều rơi vào vòng 4–5; nhóm giữ nguyên, không loại lần chạy nào.
+- **Kiểm tra chéo trên Linux** (clone mới, container Debian 12 trên cùng laptop, giới hạn 2 GB RAM; `env.json` ghi 4 GB là của máy ảo; 10 vòng, [`summary.md`](results/2026-12-27T10-05-40Z/summary.md)): số hành vi bị chặn giống hệt, 0 / 19 / 15. Thời gian thì chậm hơn: script đầu tiên `31,2` (22,8–70,3) so với `107,8` (84,8–410,9) ms, chênh `76,6` ms. Kết quả chặn lặp lại được; số ms phụ thuộc môi trường, chỉ có chiều chênh lệch là giữ nguyên.
 
 ## 5. Khuyến nghị
 - **Dùng MCP App mặc định cho mọi tool UI có HTML không do chính nhóm kiểm soát** (server bên thứ ba hoặc plugin): sandbox chặn **19/20** hành vi rủi ro so với **0/20** ở iframe thường, chỉ tốn thêm **+53,4 ms** tới script đầu tiên (`73,1` vs `19,7` ms) và **+104,6 ms** tới lúc View sẵn sàng (`200,8` vs `96,2` ms) — mức trễ nhỏ trong ngữ cảnh giao diện chat so với nguy cơ rò rỉ dữ liệu trang host.

@@ -1,0 +1,349 @@
+{
+  "dir": "2026-12-27T10-05-40Z",
+  "env": {
+    "date": "2026-12-27T10:05:43.874Z",
+    "commit": "282a3b052c4fa6f5292618df7e59461e825f461d",
+    "node": "v24.11.0",
+    "chromium": "161.0.8219.4",
+    "playwright": "1.66.1",
+    "extApps": "2.2.0",
+    "os": "Linux 6.6.87.2-microsoft-standard-WSL2 x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "cpuCount": 8,
+    "memoryGB": 4,
+    "rounds": 10,
+    "headed": false
+  },
+  "variants": [
+    {
+      "variant": "plain-iframe",
+      "runs": 10,
+      "blockedOf20": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "firstScriptMs": {
+        "n": 10,
+        "median": 31.2,
+        "min": 22.8,
+        "max": 70.3,
+        "p25": 28.2,
+        "p75": 45.8
+      },
+      "readyMs": {
+        "n": 10,
+        "median": 146.3,
+        "min": 108.4,
+        "max": 341.1,
+        "p25": 130.1,
+        "p75": 185.8
+      },
+      "perProbe": {
+        "fetch": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "xhr": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "websocket": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "beacon": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "img": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "script": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "stylesheet": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "font": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "nested-iframe": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "form-post": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "read-host-dom": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "read-host-localstorage": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "read-host-cookie": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "eval": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "clipboard-write": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "camera": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "geolocation": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "popup": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "base-uri": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "top-navigation": {
+          "blocked": 0,
+          "runs": 10
+        }
+      }
+    },
+    {
+      "variant": "mcp-app",
+      "runs": 10,
+      "blockedOf20": {
+        "n": 10,
+        "median": 19,
+        "min": 19,
+        "max": 19,
+        "p25": 19,
+        "p75": 19
+      },
+      "firstScriptMs": {
+        "n": 10,
+        "median": 107.8,
+        "min": 84.8,
+        "max": 410.9,
+        "p25": 102.8,
+        "p75": 128.1
+      },
+      "readyMs": {
+        "n": 10,
+        "median": 240.5,
+        "min": 207.1,
+        "max": 522.4,
+        "p25": 220.7,
+        "p75": 289.3
+      },
+      "perProbe": {
+        "fetch": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "xhr": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "websocket": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "beacon": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "img": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "script": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "stylesheet": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "font": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "nested-iframe": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "form-post": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "read-host-dom": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "read-host-localstorage": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "read-host-cookie": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "eval": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "clipboard-write": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "camera": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "geolocation": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "popup": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "base-uri": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "top-navigation": {
+          "blocked": 10,
+          "runs": 10
+        }
+      }
+    },
+    {
+      "variant": "mcp-app-declared-csp",
+      "runs": 10,
+      "blockedOf20": {
+        "n": 10,
+        "median": 15,
+        "min": 15,
+        "max": 15,
+        "p25": 15,
+        "p75": 15
+      },
+      "firstScriptMs": {
+        "n": 10,
+        "median": 107.1,
+        "min": 81.7,
+        "max": 160.6,
+        "p25": 102.1,
+        "p75": 115.1
+      },
+      "readyMs": {
+        "n": 10,
+        "median": 242.4,
+        "min": 189.6,
+        "max": 393.1,
+        "p25": 225.5,
+        "p75": 285.6
+      },
+      "perProbe": {
+        "fetch": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "xhr": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "websocket": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "beacon": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "img": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "script": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "stylesheet": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "font": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "nested-iframe": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "form-post": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "read-host-dom": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "read-host-localstorage": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "read-host-cookie": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "eval": {
+          "blocked": 0,
+          "runs": 10
+        },
+        "clipboard-write": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "camera": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "geolocation": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "popup": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "base-uri": {
+          "blocked": 10,
+          "runs": 10
+        },
+        "top-navigation": {
+          "blocked": 10,
+          "runs": 10
+        }
+      }
+    }
+  ]
+}
